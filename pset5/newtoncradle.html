@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+
+    // draw background
+    ctx.fillStyle = "white"
+    ctx.fillRect(0, 0, w, h);
+    let neutralA = "#C4CCD6";
+    let neutralB = "#F0F3F4";
+    const gradient = ctx.createLinearGradient(0, h / 2, w, h / 2)
+    gradient.addColorStop(0, neutralA);
+    gradient.addColorStop(1, neutralB);
+
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, w, h);
+
+
+    // draw balls
+    let ballColour = "#D5DAE0";
+    let lightColour = "white";
+    
+    function drawBalls(){
+    for(let b = 1; b <= 5; b++){
+        let xPos = 120 + b * 60
+        const yPos = 400;
+        const radius = 30;
+
+    ctx.beginPath();
+    ctx.arc(xPos,
+            yPos,
+            radius,
+            0,
+            Math.PI * 2,
+            false);
+    ctx.fillStyle = ballColour;
+    ctx.fill();
+    ctx.lineWidth = 0.5;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "grey";
+    ctx.stroke();
+    }
+    }
+    drawBalls();
+
+    // draw bar
+    function drawBar(){
+    let barColour = ballColour;
+
+    ctx.beginPath();
+    ctx.fillRect(130, 100, 330, 12);
+
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = "grey";  
+    ctx.strokeRect(130, 100, 330, 12);
+    
+    }
+
+    drawBar();
+
+    // draw cables
+    function drawCables(){
+    let cableColour = ballColour;
+
+    ctx.beginPath();
+    ctx.strokeStyle = cableColour;
+    ctx.lineWidth = 1.5;
+
+    for (let c = 1; c <= 5; c++){
+        let xPos = 120 + c * 60;
+
+        ctx.moveTo(xPos, 112);
+        ctx.lineTo(xPos,370);
+    }
+    ctx.stroke();
+    }
+    
+    drawCables();
+
+    </script>
