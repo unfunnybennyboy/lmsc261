@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+
+    // draw background
+    ctx.fillStyle = "white"
+    ctx.fillRect(0, 0, w, h);
+    let neutralA = "#C4CCD6";
+    let neutralB = "#F0F3F4";
+    const gradient = ctx.createLinearGradient(0, h / 2, w, h / 2)
+    gradient.addColorStop(0, neutralA);
+    gradient.addColorStop(1, neutralB);
+
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, w, h);
+
+
+    
+    // draw balls
+    let ballColour = "#D5DAE0";
+    let lightColour = "white";
+    const radius = 30;
+    const cableLength = 258;
+    
+    function drawCenterBalls(){
+    for(let b = 2; b <= 4; b++){
+        let xPos = 120 + b * 60
+        const yPos = 370;
+
+        ctx.beginPath();
+        ctx.arc(xPos,
+                yPos,
+                radius,
+                0,
+                Math.PI * 2,
+                false);
+        ctx.fillStyle = ballColour;
+        ctx.fill();
+        ctx.strokeStyle = "grey";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+    }
+    }
+
+
+    // draw swinging balls
+
+    let angle = 0
+    let clippedAngleA = 0;
+    let clippedAngleB = 0;
+
+    function drawSwingingBalls(){
+        const leftX = 180 + Math.sin(clippedAngleA) * cableLength;
+        const leftY = 112 + Math.cos(clippedAngleA) * cableLength;
+
+        const rightX = 420 + Math.sin(clippedAngleB) * cableLength;
+        const rightY = 112 + Math.cos(clippedAngleB) * cableLength;
+
+        ctx.fillStyle = ballColour;
+        ctx.strokeStyle = "grey";
+        ctx.lineWidth = 0.5;
+
+        ctx.beginPath();
+        ctx.arc(leftX,
+                leftY,
+                w * 0.05,
+                0,
+                Math.PI * 2,
+                false);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(rightX,
+                rightY,
+            w * 0.05,
+            0,
+            Math.PI * 2,
+            false);
+        ctx.fill();
+        ctx.stroke();
+
+    }
+
+
+    // draw bar
+    function drawBar(){
+    let barColour = ballColour;
+
+    ctx.beginPath();
+    ctx.fillStyle = barColour;
+    ctx.fillRect(130, 100, 330, 12);
+
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = "grey";  
+    ctx.strokeRect(130, 100, 330, 12);
+    
+    }
+
+    // draw cables
+    function drawCables(){
+    let cableColour = ballColour;
+
+    ctx.beginPath();
+    ctx.strokeStyle = "silver";
+    ctx.lineWidth = 1.5;
+
+     for (let c = 1; c <= 5; c++){
+        let xPos = 120 + c * 60;
+        let endX = xPos;
+        let endY = 370;
+
+        if (c === 1){
+            let length = 258;
+
+            endX = 180 + Math.sin(clippedAngleA) * length;
+            endY = 112 + Math.cos(clippedAngleA) * length;
+
+        } else if (c === 5){
+            let length = 258;
+
+            endX = 420 + Math.sin(clippedAngleB) * length;
+            endY = 112 + Math.cos(clippedAngleB) * length;
+
+        }
+
+    ctx.moveTo(xPos, 112);
+    ctx.lineTo(endX, endY);
+    }
+
+    ctx.stroke();
+    }
+
+     function drawBackground(){
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h);
+        }
+
+
+    //animation
+
+    let velocity = 0.05;
+
+    function swingBalls(){
+
+        ctx.clearRect(0, 0, w, h);
+    
+        drawBackground();
+        
+        angle += velocity;
+
+        if(angle >= Math.PI / 2 || angle <= -Math.PI / 2){
+
+            velocity = -velocity;
+        }
+
+        clippedAngleA = Math.max(-Math.PI / 2, Math.min(angle, 0));
+        clippedAngleB = Math.max(angle, Math.min(0, Math.PI / 2));
+
+        drawBar();
+        drawCables();
+        drawCenterBalls();
+        drawSwingingBalls();
+       
+        requestAnimationFrame(swingBalls);
+
+    }
+
+    swingBalls();
+
+    </script>
