@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+    ctx.fillStyle = "lightblue";
+    ctx.fillRect(0,0, w, h);
+
+    const cx = w / 2, cy = h / 2;
+    const bigRadius = w * 0.4;
+    const smallRadius = bigRadius / 2;
+
+    //draw stuff
+    ctx.arc(cx,
+            cy,
+            bigRadius,
+            0,
+            Math.PI,
+            false);
+        ctx.lineTo(cx, cy);
+        ctx.arc(cx + smallRadius,
+                cy,
+                smallRadius,
+                Math.PI,
+                Math.PI * 2,
+                false);
+
+        ctx.strokeStyle = "yellow";
+        ctx.linewidth = 4;
+        ctx.stroke();
+
+</script>
